@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101a34" />
+    <meta name="description" content="Plan your trip with a personalized budget, travel options, weather, and places to explore." />
+    <title>TripWise — plan your perfect trip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="TripWise home">
+          <span class="brand-mark" aria-hidden="true">⌁</span>
+          <span class="brand-name">Trip<span>Wise</span></span>
+          <small>Plan · Explore · Travel</small>
+        </a>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="side-link active" href="#home"><span>⌂</span>Home</a>
+          <a class="side-link" href="#planner"><span>▦</span>Plan a Trip</a>
+          <a class="side-link" href="#planner"><span>▤</span>Budget Planner</a>
+          <a class="side-link" href="#explore"><span>◆</span>Explore Places</a>
+          <a class="side-link" href="#planner"><span>⚙</span>Trip Settings</a>
+        </nav>
+        <div class="sidebar-promo">
+          <span class="promo-plane" aria-hidden="true">↗</span>
+          <h2>Dream big.<br />Travel smart.</h2>
+          <p>Let TripWise help you make more of every journey.</p>
+          <a href="#planner">Get started <span>→</span></a>
+        </div>
+        <div class="profile-chip"><span class="profile-avatar">T</span><span>Ready to explore?</span><span class="profile-arrow">⌄</span></div>
+      </aside>
+
+      <main class="dashboard" id="home">
+        <section class="hero">
+          <div class="hero-shade"></div>
+          <div class="top-actions" aria-label="Quick actions">
+            <button type="button" class="icon-button" aria-label="Go to trip search" data-scroll-to="planner">⌕</button>
+            <button type="button" class="icon-button" aria-label="Trip tips" data-scroll-to="travel-tips">♧</button>
+            <button type="button" class="icon-button" aria-label="Explore destinations" data-scroll-to="explore">◷</button>
+          </div>
+          <div class="hero-copy">
+            <div class="hero-kicker">YOUR NEXT ADVENTURE STARTS HERE</div>
+            <h1>Plan Your <span>Perfect</span> Trip</h1>
+            <p>Find the right route, plan your budget, and discover places worth the journey.</p>
+            <div class="hero-pills">
+              <span><i>✦</i> Smart Budget</span><span><i>↗</i> Flexible Routes</span><span><i>⌖</i> Local Discoveries</span>
+            </div>
+          </div>
+          <div class="hero-caption">MAKE EVERY JOURNEY YOURS <span>✈</span></div>
+        </section>
+
+        <section class="planner-card" id="planner" aria-labelledby="planner-title">
+          <div class="planner-heading">
+            <div><span class="section-kicker">YOUR TRIP, YOUR WAY</span><h2 id="planner-title">Where to next?</h2></div>
+            <span class="step-badge"><span>01</span> TRIP DETAILS</span>
+          </div>
+          <div class="transport-tabs" role="group" aria-label="Choose a transport mode">
+            <button type="button" class="transport-tab active" data-mode="road">▰ <span>Road Trip</span></button>
+            <button type="button" class="transport-tab" data-mode="flight">✈ <span>Flight</span></button>
+            <button type="button" class="transport-tab" data-mode="train">▤ <span>Train</span></button>
+          </div>
+          <form id="plan-form">
+            <select id="transport-mode" name="transport_mode" hidden>
+              <option value="road" selected>Road trip</option><option value="flight">Flight</option><option value="train">Train</option>
+            </select>
+            <div class="form-grid">
+              <div class="field location-field">
+                <label for="origin"><span class="field-label">FROM</span><span class="input-wrap"><span class="input-icon">●</span><input id="origin" name="origin" placeholder="Starting city" value="Bhopal" required minlength="2" autocomplete="off" aria-autocomplete="list" aria-controls="origin-suggestions" /></span></label>
+                <div id="origin-suggestions" class="destination-suggestions hidden" role="listbox"></div>
+              </div>
+              <div class="field location-field">
+                <label for="destination"><span class="field-label">TO</span><span class="input-wrap"><span class="input-icon">●</span><input id="destination" name="destination" placeholder="Where do you want to go?" required minlength="2" value="Manali" autocomplete="off" aria-autocomplete="list" aria-controls="destination-suggestions" /></span></label>
+                <div id="destination-suggestions" class="destination-suggestions hidden" role="listbox"></div>
+              </div>
+              <label class="field">
+                <span class="field-label">DEPARTURE</span>
+                <span class="input-wrap"><span class="input-icon">▦</span><input id="start-date" name="start_date" type="date" required /></span>
+              </label>
+              <label class="field">
+                <span class="field-label">RETURN</span>
+                <span class="input-wrap"><span class="input-icon">▦</span><input id="end-date" name="end_date" type="date" required /></span>
+              </label>
+              <label class="field">
+                <span class="field-label">TRAVELERS</span>
+                <span class="input-wrap"><span class="input-icon">♟</span><select id="travelers" name="travelers"><option value="1">1 traveler</option><option value="2" selected>2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5 travelers</option><option value="6">6 travelers</option><option value="7">7 travelers</option><option value="8">8 travelers</option><option value="9">9 travelers</option><option value="10">10 travelers</option><option value="11">11 travelers</option><option value="12">12 travelers</option></select></span>
+              </label>
+              <label class="field">
+                <span class="field-label">SPENDING STYLE</span>
+                <span class="input-wrap"><span class="input-icon">◈</span><select id="budget-tier" name="budget_tier"><option value="low">Budget-friendly</option><option value="medium" selected>Balanced</option><option value="high">Extra comfort</option></select></span>
+              </label>
+              <label class="field">
+                <span class="field-label">CURRENCY</span>
+                <span class="input-wrap"><span class="input-icon">¤</span><select id="currency" name="currency"><option value="INR">INR · Indian Rupee</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="JPY">JPY · Japanese Yen</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="USD">USD · US Dollar</option><option value="SGD">SGD · Singapore Dollar</option><option value="THB">THB · Thai Baht</option></select></span>
+              </label>
+              <!-- <label class="field transport-select-field">
+                <span class="field-label">TRAVEL BY</span>
+                <span class="input-wrap"><span class="input-icon">↗</span><select id="transport-mode" name="transport_mode"><option value="road">Road trip</option><option value="flight">Flight</option><option value="train">Train</option></select></span>
+              </label> -->
+              <button class="plan-button" id="plan-button" type="submit"><span>Calculate my budget</span><span class="button-arrow">→</span></button>
+            </div>
+            <div class="form-footer"><span><span class="spark">✦</span> Your plan includes a personalized cost breakdown</span><span>Transport fares are estimates unless marked live</span></div>
+          </form>
+        </section>
+
+        <section class="route-preview" aria-label="Trip route preview">
+          <article class="result-card map-card">
+            <div class="map-heading"><div><span class="card-label">YOUR TRIP OVERVIEW</span><h3>Route map</h3></div><span class="map-distance" id="map-distance">—</span></div>
+            <p class="map-route-label" id="map-route-label"></p>
+            <div id="trip-map" role="application" aria-label="Map showing your starting point and destination"></div>
+            <div id="map-message" class="map-message hidden" role="status"></div>
+            <div class="map-legend"><span><i class="map-dot origin-dot"></i> Starting point</span><span><i class="map-dot destination-dot"></i> Destination</span><span>Approximate direct route</span></div>
+          </article>
+          <aside class="route-preview-note">
+            <span class="section-kicker">PLAN WITH CONFIDENCE</span>
+            <h2>Your route, at a glance</h2>
+            <p>Preview the Bhopal–Manali sample route, then choose your own locations to update the map. Calculate your trip to see a budget, weather, and local travel ideas.</p>
+            <a href="#planner">Edit trip details <span>↑</span></a>
+          </aside>
+        </section>
+
+        <section id="results" class="results-section hidden" aria-live="polite">
+          <div class="results-topline"><div><div class="section-kicker">YOUR FIRST DRAFT</div><h2 id="results-title">Trip plan</h2><p id="results-subtitle"></p><p id="destination-meta" class="location-meta"></p></div><button id="new-plan" class="text-button">← Edit trip details</button></div>
+          <div id="error-message" class="error-message hidden" role="alert"></div>
+          <div id="plan-content" class="hidden">
+            <div class="results-grid">
+              <article class="result-card budget-card">
+                <div class="card-top"><div><span class="card-label">YOUR ESTIMATED TRIP BUDGET</span><div class="budget-total" id="budget-total">—</div></div><div class="budget-icon">✓</div></div>
+                <p class="budget-footnote" id="budget-note"></p><p class="transport-footnote" id="transport-note"></p>
+                <div id="budget-breakdown" class="budget-breakdown"></div><div class="budget-bar" id="budget-bar"></div><div class="estimate-caption">An estimate to help you plan with confidence.</div>
+              </article>
+              <article class="result-card weather-card"><div class="card-top"><div><span class="card-label">A LITTLE LOOK AHEAD</span><h3>Weather window</h3></div><span class="weather-icon">☀</span></div><div id="weather-list" class="weather-list"></div></article>
+            </div>
+            <section id="destination-gallery-section" class="result-card destination-gallery-card hidden" aria-labelledby="destination-gallery-title">
+              <div class="card-top"><div><span class="card-label">A CLOSER LOOK</span><h3 id="destination-gallery-title">Destination in pictures</h3></div></div>
+              <div id="destination-gallery" class="destination-gallery"></div>
+              <p class="photo-attribution">Photo sources and licensing details are available from each linked article.</p>
+            </section>
+            <div class="content-columns">
+              <article class="result-card itinerary-card"><div class="card-top"><div><span class="card-label">MADE FOR YOUR DAYS</span><h3>Your loose itinerary</h3></div><span class="card-side-note">A starting point, not a schedule</span></div><div id="itinerary-list"></div></article>
+              <article class="result-card places-card"><div class="card-top"><div><span class="card-label">WORTH A DETOUR</span><h3>Nearby discoveries</h3></div></div><div id="places-list"></div></article>
+            </div>
+            <div class="provider-bar"><span class="card-label">POWERED BY</span><div id="provider-list"></div></div>
+          </div>
+        </section>
+
+        <section class="dashboard-lower" id="explore">
+          <div class="inspiration">
+            <div class="inspiration-heading"><div><span class="section-kicker">A FEW PLACES TO BEGIN</span><h2>Top travel inspiration</h2></div><span class="inspiration-note">Choose a destination to start planning <span>↘</span></span></div>
+            <div class="destination-grid">
+              <button class="destination-tile tile-bali" data-destination="Bali"><span class="tile-location">INDONESIA · ISLAND ESCAPE</span><span class="tile-title">Bali</span><span class="tile-arrow">→</span></button>
+              <button class="destination-tile tile-tokyo" data-destination="Tokyo"><span class="tile-location">JAPAN · CITY IN MOTION</span><span class="tile-title">Tokyo</span><span class="tile-arrow">→</span></button>
+              <button class="destination-tile tile-paris" data-destination="Paris"><span class="tile-location">FRANCE · THE SLOW LIFE</span><span class="tile-title">Paris</span><span class="tile-arrow">→</span></button>
+              <button class="destination-tile tile-manali" data-destination="Manali"><span class="tile-location">INDIA · MOUNTAIN AIR</span><span class="tile-title">Manali</span><span class="tile-arrow">→</span></button>
+            </div>
+          </div>
+          <aside class="travel-tips" id="travel-tips">
+            <span class="section-kicker">TRAVEL SMARTER</span><h2>Little tips, better trips</h2>
+            <ul><li><span>⌕</span> Compare travel modes before you go</li><li><span>▤</span> Plan around your dates and budget</li><li><span>☀</span> Check the forecast before packing</li><li><span>◆</span> Leave room for a local discovery</li></ul>
+            <a href="#planner">Plan a new trip <span>→</span></a>
+          </aside>
+        </section>
+
+        <div class="bottom-note"><span class="note-icon">✦</span><p>Go farther. Spend smarter. Discover more.</p><span>THAT'S THE TRIPWISE WAY</span></div>
+        <footer><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">⌁</span><span class="brand-name">Trip<span>Wise</span></span></a><span>Made for the curious, wherever you are.</span><a href="/docs">API docs ↗</a></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
