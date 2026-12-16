@@ -1,0 +1,18 @@
+services:
+  roamwise:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/roamwise.db
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
+      OPENTRIPMAP_API_KEY: ${OPENTRIPMAP_API_KEY:-}
+      AMADEUS_API_KEY: ${AMADEUS_API_KEY:-}
+      AMADEUS_API_SECRET: ${AMADEUS_API_SECRET:-}
+      AMADEUS_ENVIRONMENT: ${AMADEUS_ENVIRONMENT:-test}
+    volumes:
+      - roamwise-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  roamwise-data:
